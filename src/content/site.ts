@@ -61,7 +61,7 @@ export const siteContent = {
   valuePoints: [
     "Book your spot in seconds on Booksy",
     "Walk-ins welcome — join the queue from your phone",
-    "Six barbers, six styles, one standard",
+    "Fourteen barbers, fourteen styles, one standard",
   ],
   services: [
     {
