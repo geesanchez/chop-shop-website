@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Albert_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { Analytics } from "@vercel/analytics/next";
 import { siteContent, structuredData } from "@/content/site";
 import "./globals.css";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
           </main>
           <SiteFooter />
         </div>
+        <Analytics />
       </body>
     </html>
   );
