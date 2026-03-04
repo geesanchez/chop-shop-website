@@ -4,7 +4,8 @@ import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Walk-In Queue",
-  description: "Join The Chop Shop walk-in queue remotely or in shop.",
+  description: "Join The Chop Shop walk-in queue from your phone. Skip the wait at our Watsonville barbershop.",
+  alternates: { canonical: "/queue" },
 };
 
 export default function QueuePage() {

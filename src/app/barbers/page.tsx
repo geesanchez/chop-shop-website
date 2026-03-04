@@ -5,6 +5,7 @@ import { siteContent } from "@/content/site";
 export const metadata: Metadata = {
   title: "Barbers",
   description: "Meet the barber team at The Chop Shop in Watsonville, CA.",
+  alternates: { canonical: "/barbers" },
 };
 
 function initialsFromName(name: string) {

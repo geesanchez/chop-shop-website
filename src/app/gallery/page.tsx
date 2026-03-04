@@ -4,7 +4,8 @@ import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Style gallery for The Chop Shop cuts, fades, and grooming finishes.",
+  description: "Photos of The Chop Shop barbershop in Watsonville, CA — the space, the stations, and the work.",
+  alternates: { canonical: "/gallery" },
 };
 
 const shopImages = [

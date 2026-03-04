@@ -5,7 +5,8 @@ import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Visit",
-  description: "Location, hours, and contact details for The Chop Shop in Watsonville.",
+  description: "Location, hours, and contact details for The Chop Shop barbershop in Watsonville, CA.",
+  alternates: { canonical: "/visit" },
 };
 
 export default function VisitPage() {

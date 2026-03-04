@@ -13,7 +13,8 @@ import type { IconType } from "react-icons";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore haircut, fade, beard, and grooming services at The Chop Shop.",
+  description: "Explore haircut, fade, beard, and grooming services at The Chop Shop in Watsonville, CA.",
+  alternates: { canonical: "/services" },
 };
 
 const serviceIcons: Record<string, IconType> = {
