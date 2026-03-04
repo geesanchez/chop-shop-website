@@ -104,7 +104,7 @@ export const siteContent = {
     { name: "Nacho", title: "Barber" },
     { name: "Luiz", title: "Barber" },
     { name: "Eduardo", title: "Barber" },
-    { name: "Sleepy", title: "Barber" },
+    { name: "Jose \"Sleepy\"", title: "Barber" },
     { name: "Emilio", title: "Barber" },
     { name: "Jesus", title: "Barber" },
     { name: "Jose", title: "Barber" },
