@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { BooksyButton } from "@/components/booksy-button";
+import { siteContent } from "@/content/site";
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="content-wrap site-footer__grid">
+        <section>
+          <h2>{siteContent.businessName}</h2>
+          <p>{siteContent.tagline}</p>
+          <p>
+            <a
+              href={siteContent.links.map}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {siteContent.location.label}
+            </a>
+          </p>
+          <p>
+            <a href={siteContent.links.phoneHref}>{siteContent.location.phoneLabel}</a>
+          </p>
+        </section>
+
+        <section>
+          <h2>Hours</h2>
+          <ul className="hours-list">
+            {siteContent.hours.map((block) => (
+              <li key={block.days}>
+                <span>{block.days}</span>
+                <span>{block.hours}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>Quick Actions</h2>
+          <div className="footer-actions">
+            <BooksyButton />
+            <Link className="button button--ghost" href="/queue">
+              Walk-In Queue
+            </Link>
+          </div>
+        </section>
+      </div>
+    </footer>
+  );
+}

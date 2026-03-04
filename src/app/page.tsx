@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BooksyButton } from "@/components/booksy-button";
+import { siteContent } from "@/content/site";
+import { PiCalendarCheckBold, PiFootprintsBold, PiScissorsBold } from "react-icons/pi";
+
+export const metadata: Metadata = {
+  title: "Home",
+};
+
+const valueIcons = [
+  <PiCalendarCheckBold key="cal" size={28} />,
+  <PiFootprintsBold key="walk" size={28} />,
+  <PiScissorsBold key="cut" size={28} />,
+];
+
+export default function HomePage() {
+  return (
+    <div className="page-stack">
+      <section className="hero reveal">
+        <p className="hero__eyebrow">Watsonville, California</p>
+        <h1>{siteContent.heroStatement}</h1>
+        <p className="hero__lead">{siteContent.intro}</p>
+        <div className="hero__actions">
+          <BooksyButton />
+          <Link className="button button--ghost" href="/queue">
+            Join Walk-In Queue
+          </Link>
+        </div>
+      </section>
+
+      <section className="panel reveal">
+        <div className="panel__head">
+          <h2>Folks keep coming back for a reason</h2>
+          <p>
+            Good cuts, no runaround. Booking is easy and the wait is never a
+            mystery.
+          </p>
+        </div>
+        <div className="grid grid--3">
+          {siteContent.valuePoints.map((point, i) => (
+            <article
+              key={point}
+              className={`card reveal reveal-delay-${i + 1}`}
+            >
+              <span className="value-icon" aria-hidden="true">
+                {valueIcons[i]}
+              </span>
+              <p>{point}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel panel--dark reveal">
+        <div className="panel__head">
+          <h2>How it works</h2>
+          <p>
+            Book ahead on Booksy or walk in and jump on the queue — your
+            call.
+          </p>
+        </div>
+        <div className="grid grid--2">
+          <article className="card card--tall">
+            <h3>Appointments</h3>
+            <p>
+              Hit the Booksy button, pick your barber, choose a time. Done in
+              under a minute.
+            </p>
+            <BooksyButton className="inline-cta" />
+          </article>
+          <article className="card card--tall">
+            <h3>Walk-Ins</h3>
+            <p>
+              No appointment? No problem. Jump on the queue from your phone
+              and we&apos;ll hold your spot.
+            </p>
+            <Link className="button button--ghost inline-cta" href="/queue">
+              Queue Details
+            </Link>
+          </article>
+        </div>
+      </section>
+    </div>
+  );
+}
