@@ -6,7 +6,7 @@ import { siteContent } from "@/content/site";
 import { PiCalendarCheckBold, PiFootprintsBold, PiScissorsBold } from "react-icons/pi";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: "Barbershop in Watsonville, CA",
 };
 
 const valueIcons = [

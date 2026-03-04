@@ -465,7 +465,7 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8a6f27;
+  color: #725b1e;
   margin-bottom: var(--space-2);
   font-weight: 700;
 }
@@ -598,6 +598,7 @@ a {
 }
 
 .card--service h2,
+.card--service h3,
 .card--barber h2,
 .card--visit h2 {
   font-size: clamp(1.4rem, 2.8vw, 1.9rem);
@@ -694,7 +695,7 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.13em;
   font-size: 0.75rem;
-  color: #8a6f27;
+  color: #725b1e;
   font-weight: 700;
 }
 

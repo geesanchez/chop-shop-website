@@ -85,7 +85,6 @@ export function MobileNav() {
                 <a
                     className="button button--primary mobile-book-btn"
                     href={siteContent.links.booksyBusiness}
-                    target="_blank"
                     rel="noopener noreferrer"
                 >
                     Book Appointment

@@ -9,7 +9,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "connect-src 'self' https://booksy.com https://thechopshopwatsonville.com",
+      "connect-src 'self' https://booksy.com https://thechopshopwatsonville.com https://*.vercel-scripts.com https://*.vercel-insights.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
