@@ -1,13 +1,19 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { siteContent } from "@/content/site";
 
 export function MobileNav() {
     const [open, setOpen] = useState(false);
+    const [mounted, setMounted] = useState(false);
     const navRef = useRef<HTMLDivElement>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     const close = useCallback(() => {
         setOpen(false);
@@ -45,27 +51,11 @@ export function MobileNav() {
         };
     }, [open, close]);
 
-    return (
+    const panel = (
         <>
-            <button
-                ref={toggleRef}
-                className="mobile-toggle"
-                aria-expanded={open}
-                aria-controls="mobile-nav"
-                aria-label={open ? "Close menu" : "Open menu"}
-                onClick={() => setOpen((prev) => !prev)}
-            >
-                <span className={`hamburger ${open ? "hamburger--open" : ""}`}>
-                    <span />
-                    <span />
-                    <span />
-                </span>
-            </button>
-
             {open && (
                 <div className="mobile-backdrop" onClick={close} aria-hidden="true" />
             )}
-
             <div
                 ref={navRef}
                 id="mobile-nav"
@@ -74,6 +64,13 @@ export function MobileNav() {
                 aria-modal={open}
                 aria-label="Navigation"
             >
+                <button
+                    className="mobile-panel__close"
+                    onClick={close}
+                    aria-label="Close menu"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <nav aria-label="Mobile navigation">
                     <ul className="mobile-nav-list">
                         {siteContent.navigation.map((item) => (
@@ -94,6 +91,27 @@ export function MobileNav() {
                     Book Appointment
                 </a>
             </div>
+        </>
+    );
+
+    return (
+        <>
+            <button
+                ref={toggleRef}
+                className="mobile-toggle"
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                aria-label={open ? "Close menu" : "Open menu"}
+                onClick={() => setOpen((prev) => !prev)}
+            >
+                <span className={`hamburger ${open ? "hamburger--open" : ""}`}>
+                    <span />
+                    <span />
+                    <span />
+                </span>
+            </button>
+
+            {mounted ? createPortal(panel, document.body) : null}
         </>
     );
 }
