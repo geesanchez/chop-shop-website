@@ -13,7 +13,6 @@ export function BooksyButton({
     <a
       className={`button button--primary ${className}`.trim()}
       href={siteContent.links.booksyBusiness}
-      target="_blank"
       rel="noopener noreferrer"
       aria-label="Book an appointment on Booksy"
     >
