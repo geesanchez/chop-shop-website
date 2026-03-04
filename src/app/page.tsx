@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BooksyButton } from "@/components/booksy-button";
 import { siteContent } from "@/content/site";
@@ -18,14 +19,25 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <section className="hero reveal">
-        <p className="hero__eyebrow">Watsonville, California</p>
-        <h1>{siteContent.heroStatement}</h1>
-        <p className="hero__lead">{siteContent.intro}</p>
-        <div className="hero__actions">
-          <BooksyButton />
-          <Link className="button button--ghost" href="/queue">
-            Join Walk-In Queue
-          </Link>
+        <div className="hero__content">
+          <p className="hero__eyebrow">Watsonville, California</p>
+          <h1>{siteContent.heroStatement}</h1>
+          <p className="hero__lead">{siteContent.intro}</p>
+          <div className="hero__actions">
+            <BooksyButton />
+            <Link className="button button--ghost" href="/queue">
+              Join Walk-In Queue
+            </Link>
+          </div>
+        </div>
+        <div className="hero__image">
+          <Image
+            src="/shop/storefront.jpeg"
+            alt="The Chop Shop storefront on Main Street in Watsonville"
+            width={600}
+            height={800}
+            priority
+          />
         </div>
       </section>
 

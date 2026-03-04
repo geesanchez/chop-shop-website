@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { siteContent } from "@/content/site";
 
@@ -51,6 +52,18 @@ export default function VisitPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="panel reveal">
+        <div className="visit-image">
+          <Image
+            src="/shop/storefront.jpeg"
+            alt="The Chop Shop storefront on Main Street in Watsonville"
+            width={800}
+            height={1067}
+            sizes="(min-width: 48rem) 60vw, 100vw"
+          />
+        </div>
       </section>
     </div>
   );

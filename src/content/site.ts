@@ -12,8 +12,6 @@ export type ServiceItem = {
 export type BarberProfile = {
   name: string;
   title: string;
-  bio: string;
-  specialties: string[];
 };
 
 export type GalleryShot = {
@@ -98,42 +96,20 @@ export const siteContent = {
     },
   ] satisfies ServiceItem[],
   barbers: [
-    {
-      name: "Gavino",
-      title: "Master Barber",
-      bio: "Known for balanced blends and structured shapes that grow out clean.",
-      specialties: ["Tapers", "Classic cuts"],
-    },
-    {
-      name: "Danny",
-      title: "Fade Specialist",
-      bio: "Focused on skin fades and smooth transitions with strong line work.",
-      specialties: ["Skin fades", "Sharp line-ups"],
-    },
-    {
-      name: "Barney",
-      title: "Style Barber",
-      bio: "Mixes modern trends with reliable everyday cuts for all textures.",
-      specialties: ["Textured crops", "Modern styling"],
-    },
-    {
-      name: "David",
-      title: "Detail Barber",
-      bio: "Precision-driven barbering with a strong eye for symmetry and flow.",
-      specialties: ["Razor detailing", "Beard shaping"],
-    },
-    {
-      name: "Nacho",
-      title: "Blend Artist",
-      bio: "Clean transitions and natural profiles tailored to head shape.",
-      specialties: ["Mid fades", "Natural blends"],
-    },
-    {
-      name: "Adrian",
-      title: "Cut & Groom",
-      bio: "Versatile cut-and-beard work with a calm, consistent chair presence.",
-      specialties: ["Combo services", "Maintenance trims"],
-    },
+    { name: "Gavino", title: "Owner / Barber" },
+    { name: "Julio", title: "Barber" },
+    { name: "Beto", title: "Barber" },
+    { name: "Danny", title: "Barber" },
+    { name: "Francisco", title: "Barber" },
+    { name: "Nacho", title: "Barber" },
+    { name: "Luiz", title: "Barber" },
+    { name: "Eduardo", title: "Barber" },
+    { name: "Sleepy", title: "Barber" },
+    { name: "Emilio", title: "Barber" },
+    { name: "Jesus", title: "Barber" },
+    { name: "Jose", title: "Barber" },
+    { name: "Adrian", title: "Barber" },
+    { name: "Zeke", title: "Barber" },
   ] satisfies BarberProfile[],
   galleryPlan: [
     {

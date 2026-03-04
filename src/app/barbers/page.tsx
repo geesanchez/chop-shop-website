@@ -21,7 +21,7 @@ export default function BarbersPage() {
     <div className="page-stack">
       <PageHero
         eyebrow="The Crew"
-        title="Six barbers. Six different hands. Same clean results."
+        title="Fourteen barbers. One standard."
         intro="Everyone here has their own style, but we all hold the same standard. Pick your barber or try someone new."
       />
 
@@ -36,12 +36,6 @@ export default function BarbersPage() {
               </span>
               <h2>{barber.name}</h2>
               <p className="muted strong">{barber.title}</p>
-              <p>{barber.bio}</p>
-              <ul className="pill-list" aria-label={`${barber.name} specialties`}>
-                {barber.specialties.map((specialty) => (
-                  <li key={specialty}>{specialty}</li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>
