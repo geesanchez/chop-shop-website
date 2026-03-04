@@ -45,6 +45,7 @@ export const siteContent = {
     queueKiosk: "https://queue.thechopshopwatsonville.com/kiosk",
     queueStaff: "https://queue.thechopshopwatsonville.com/staff",
     queueDisplay: "https://queue.thechopshopwatsonville.com/display",
+    instagram: "https://www.instagram.com/the_chopshop_barbershop_/",
     map: "https://maps.google.com/?q=501b+Main+St+Watsonville+CA+95076",
     phoneHref: "tel:8313191824",
   },
@@ -58,6 +59,11 @@ export const siteContent = {
     { days: "Saturday", hours: "10:00 AM - 3:00 PM" },
     { days: "Sunday - Monday", hours: "Closed" },
   ] satisfies HourBlock[],
+  amenities: [
+    "TVs & movies while you wait",
+    "Vending machines",
+    "ATM on-site",
+  ],
   valuePoints: [
     "Book your spot in seconds on Booksy",
     "Walk-ins welcome — join the queue from your phone",

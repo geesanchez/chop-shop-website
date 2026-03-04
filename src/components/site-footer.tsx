@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PiInstagramLogoBold } from "react-icons/pi";
 import { BooksyButton } from "@/components/booksy-button";
 import { siteContent } from "@/content/site";
 
@@ -20,6 +21,17 @@ export function SiteFooter() {
           </p>
           <p>
             <a href={siteContent.links.phoneHref}>{siteContent.location.phoneLabel}</a>
+          </p>
+          <p className="footer-social">
+            <a
+              href={siteContent.links.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow us on Instagram"
+            >
+              <PiInstagramLogoBold size={22} />
+              <span>@the_chopshop_barbershop_</span>
+            </a>
           </p>
         </section>
 

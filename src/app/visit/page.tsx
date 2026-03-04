@@ -56,6 +56,15 @@ export default function VisitPage() {
       </section>
 
       <section className="panel reveal">
+        <h2 className="section-title">While You Wait</h2>
+        <ul className="amenity-list">
+          {siteContent.amenities.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="panel reveal">
         <div className="visit-image">
           <Image
             src="/shop/storefront.jpeg"
