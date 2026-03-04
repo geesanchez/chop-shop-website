@@ -53,39 +53,6 @@ export default function QueuePage() {
           </article>
         </div>
       </section>
-
-      <section className="panel panel--note reveal">
-        <h2 className="section-title">Staff Utility Links</h2>
-        <div className="pill-list-wrap" role="list" aria-label="Queue utility links">
-          <a
-            role="listitem"
-            className="pill-link"
-            href={siteContent.links.queueKiosk}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Kiosk
-          </a>
-          <a
-            role="listitem"
-            className="pill-link"
-            href={siteContent.links.queueStaff}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Staff
-          </a>
-          <a
-            role="listitem"
-            className="pill-link"
-            href={siteContent.links.queueDisplay}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Display
-          </a>
-        </div>
-      </section>
     </div>
   );
 }
