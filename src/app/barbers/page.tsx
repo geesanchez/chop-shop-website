@@ -10,8 +10,10 @@ export const metadata: Metadata = {
 
 function initialsFromName(name: string) {
   return name
+    .replace(/[""'"]/g, "")
     .split(" ")
     .map((part) => part[0])
+    .filter(Boolean)
     .join("")
     .slice(0, 2)
     .toUpperCase();
