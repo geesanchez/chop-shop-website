@@ -7,7 +7,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="content-wrap site-footer__grid">
-        <section>
+        <section aria-label="Contact information">
           <h2>{siteContent.businessName}</h2>
           <p>{siteContent.tagline}</p>
           <p>
@@ -35,7 +35,7 @@ export function SiteFooter() {
           </p>
         </section>
 
-        <section>
+        <section aria-label="Business hours">
           <h2>Hours</h2>
           <ul className="hours-list">
             {siteContent.hours.map((block) => (
@@ -47,7 +47,7 @@ export function SiteFooter() {
           </ul>
         </section>
 
-        <section>
+        <section aria-label="Quick actions">
           <h2>Quick Actions</h2>
           <div className="footer-actions">
             <BooksyButton />

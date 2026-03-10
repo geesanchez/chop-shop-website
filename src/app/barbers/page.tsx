@@ -3,9 +3,16 @@ import { PageHero } from "@/components/page-hero";
 import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Barbers",
-  description: "Meet the barber team at The Chop Shop in Watsonville, CA.",
+  title: "Our Barbers",
+  description:
+    "Meet the 14 barbers at The Chop Shop in Watsonville, CA. Skilled in fades, tapers, beard sculpting, and every modern style.",
   alternates: { canonical: "/barbers" },
+  openGraph: {
+    title: "Our Barbers | The Chop Shop",
+    description:
+      "Meet the 14 barbers at The Chop Shop in Watsonville, CA. Skilled in fades, tapers, beard sculpting, and every modern style.",
+    url: "https://thechopshopwatsonville.com/barbers",
+  },
 };
 
 function initialsFromName(name: string) {

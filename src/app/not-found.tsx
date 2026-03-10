@@ -3,6 +3,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
+  description:
+    "This page does not exist. Head back to The Chop Shop homepage or book an appointment.",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

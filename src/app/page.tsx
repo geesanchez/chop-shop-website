@@ -7,6 +7,15 @@ import { PiCalendarCheckBold, PiFootprintsBold, PiScissorsBold } from "react-ico
 
 export const metadata: Metadata = {
   title: "Barbershop in Watsonville, CA",
+  description:
+    "The Chop Shop is a barbershop on Main Street in Watsonville, CA. Haircuts, fades, lineups, and beard work. Book on Booksy or walk in.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "The Chop Shop | Barbershop in Watsonville, CA",
+    description:
+      "Haircuts, fades, lineups, and beard work on Main Street in Watsonville. Book on Booksy or walk in.",
+    url: "https://thechopshopwatsonville.com",
+  },
 };
 
 const valueIcons = [
@@ -36,6 +45,7 @@ export default function HomePage() {
             alt="The Chop Shop storefront on Main Street in Watsonville"
             width={600}
             height={800}
+            sizes="(min-width: 48rem) 280px, 100vw"
             priority
           />
         </div>

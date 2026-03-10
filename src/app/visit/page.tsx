@@ -5,8 +5,15 @@ import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Visit",
-  description: "Location, hours, and contact details for The Chop Shop barbershop in Watsonville, CA.",
+  description:
+    "Location, hours, and contact details for The Chop Shop barbershop in Watsonville, CA.",
   alternates: { canonical: "/visit" },
+  openGraph: {
+    title: "Visit | The Chop Shop",
+    description:
+      "Location, hours, and contact details for The Chop Shop barbershop in Watsonville, CA.",
+    url: "https://thechopshopwatsonville.com/visit",
+  },
 };
 
 export default function VisitPage() {
@@ -72,6 +79,7 @@ export default function VisitPage() {
             width={800}
             height={1067}
             sizes="(min-width: 48rem) 60vw, 100vw"
+            loading="lazy"
           />
         </div>
       </section>

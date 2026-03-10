@@ -4,8 +4,15 @@ import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photos of The Chop Shop barbershop in Watsonville, CA — the space, the stations, and the work.",
+  description:
+    "Photos of The Chop Shop barbershop in Watsonville, CA — the space, the stations, and the work.",
   alternates: { canonical: "/gallery" },
+  openGraph: {
+    title: "Gallery | The Chop Shop",
+    description:
+      "Photos of The Chop Shop barbershop in Watsonville, CA — the space, the stations, and the work.",
+    url: "https://thechopshopwatsonville.com/gallery",
+  },
 };
 
 const shopImages = [

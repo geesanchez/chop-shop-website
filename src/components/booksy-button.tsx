@@ -16,7 +16,7 @@ export function BooksyButton({
       rel="noopener noreferrer"
       aria-label="Book an appointment on Booksy"
     >
-      <span>{label}</span>
+      {label}
     </a>
   );
 }

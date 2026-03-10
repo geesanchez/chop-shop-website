@@ -16,6 +16,7 @@ export function SiteHeader() {
               alt=""
               width={56}
               height={56}
+              sizes="48px"
               priority
             />
           </span>

@@ -14,12 +14,6 @@ export type BarberProfile = {
   title: string;
 };
 
-export type GalleryShot = {
-  title: string;
-  style: string;
-  note: string;
-};
-
 export type HourBlock = {
   days: string;
   hours: string;
@@ -42,9 +36,6 @@ export const siteContent = {
     booksyBusiness: "https://booksy.com/en-us/dl/show-business/1482098",
     queueLanding: "https://queue.thechopshopwatsonville.com/",
     queueJoin: "https://queue.thechopshopwatsonville.com/join",
-    queueKiosk: "https://queue.thechopshopwatsonville.com/kiosk",
-    queueStaff: "https://queue.thechopshopwatsonville.com/staff",
-    queueDisplay: "https://queue.thechopshopwatsonville.com/display",
     instagram: "https://www.instagram.com/the_chopshop_barbershop_/",
     map: "https://maps.google.com/?q=501b+Main+St+Watsonville+CA+95076",
     phoneHref: "tel:8313191824",
@@ -117,46 +108,20 @@ export const siteContent = {
     { name: "Adrian", title: "Barber" },
     { name: "Zeke", title: "Barber" },
   ] satisfies BarberProfile[],
-  galleryPlan: [
-    {
-      title: "Drop Fade Texture",
-      style: "High contrast",
-      note: "Sharp transitions and zero patchiness, every time.",
-    },
-    {
-      title: "Clean Beard Shape",
-      style: "Sculpted",
-      note: "Cheekline and neck dialed in to match your face.",
-    },
-    {
-      title: "Kids Cut Precision",
-      style: "Natural",
-      note: "Clean cuts the kids actually like wearing.",
-    },
-    {
-      title: "Classic Taper",
-      style: "Timeless",
-      note: "The kind of cut that looks just as good growing out.",
-    },
-    {
-      title: "Line-Up Refresh",
-      style: "Crisp",
-      note: "Quick edge cleanup to keep your look tight between visits.",
-    },
-    {
-      title: "Event Finish",
-      style: "Premium",
-      note: "Wedding, graduation, or big night — we'll make sure you're ready.",
-    },
-  ] satisfies GalleryShot[],
 };
 
 export const structuredData = {
   "@context": "https://schema.org",
   "@type": "BarberShop",
+  "@id": "https://thechopshopwatsonville.com/#barbershop",
   name: siteContent.businessName,
+  description: siteContent.intro,
   url: "https://thechopshopwatsonville.com",
   telephone: siteContent.location.phoneLabel,
+  image: "https://thechopshopwatsonville.com/opengraph-image.jpg",
+  priceRange: "$$",
+  currenciesAccepted: "USD",
+  paymentAccepted: "Cash, Credit Card",
   address: {
     "@type": "PostalAddress",
     streetAddress: "501b Main St",
@@ -165,6 +130,22 @@ export const structuredData = {
     postalCode: "95076",
     addressCountry: "US",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 36.9103,
+    longitude: -121.7569,
+  },
+  areaServed: [
+    "Watsonville",
+    "Santa Cruz",
+    "Pajaro",
+    "Freedom",
+    "Aptos",
+  ],
+  sameAs: [
+    siteContent.links.instagram,
+    siteContent.links.booksyBusiness,
+  ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -179,4 +160,16 @@ export const structuredData = {
       closes: "15:00",
     },
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Barbershop Services",
+    itemListElement: siteContent.services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.name,
+        description: s.summary,
+      },
+    })),
+  },
 };

@@ -4,8 +4,15 @@ import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Walk-In Queue",
-  description: "Join The Chop Shop walk-in queue from your phone. Skip the wait at our Watsonville barbershop.",
+  description:
+    "Join The Chop Shop walk-in queue from your phone. Skip the wait at our Watsonville barbershop.",
   alternates: { canonical: "/queue" },
+  openGraph: {
+    title: "Walk-In Queue | The Chop Shop",
+    description:
+      "Join The Chop Shop walk-in queue from your phone. Skip the wait at our Watsonville barbershop.",
+    url: "https://thechopshopwatsonville.com/queue",
+  },
 };
 
 export default function QueuePage() {

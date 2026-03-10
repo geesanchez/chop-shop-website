@@ -13,8 +13,15 @@ import type { IconType } from "react-icons";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore haircut, fade, beard, and grooming services at The Chop Shop in Watsonville, CA.",
+  description:
+    "Explore haircut, fade, beard, and grooming services at The Chop Shop in Watsonville, CA.",
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Services | The Chop Shop",
+    description:
+      "Explore haircut, fade, beard, and grooming services at The Chop Shop in Watsonville, CA.",
+    url: "https://thechopshopwatsonville.com/services",
+  },
 };
 
 const serviceIcons: Record<string, IconType> = {
@@ -36,6 +43,7 @@ export default function ServicesPage() {
       />
 
       <section className="panel reveal">
+        <h2 className="sr-only">Our Services</h2>
         <div className="grid grid--2">
           {siteContent.services.map((service, i) => {
             const Icon = serviceIcons[service.name] || PiScissorsBold;
