@@ -20,8 +20,8 @@ export default function VisitPage() {
     <div className="page-stack">
       <PageHero
         eyebrow="Contact"
-        title="Come through. We're on Main Street."
-        intro="Here's where to find us, when we're open, and how to get in touch. Simple as that."
+        title="Find us on Main Street."
+        intro="Location, hours, and how to reach us."
       />
 
       <section className="panel reveal">

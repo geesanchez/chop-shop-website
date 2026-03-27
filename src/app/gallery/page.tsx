@@ -48,8 +48,8 @@ export default function GalleryPage() {
     <div className="page-stack">
       <PageHero
         eyebrow="Gallery"
-        title="See the shop for yourself."
-        intro="The chairs, the setup, the space — here's what you're walking into."
+        title="Inside the Shop."
+        intro="Take a look at where it all goes down."
       />
 
       <section className="panel reveal">

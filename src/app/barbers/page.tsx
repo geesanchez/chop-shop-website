@@ -32,8 +32,8 @@ export default function BarbersPage() {
     <div className="page-stack">
       <PageHero
         eyebrow="The Crew"
-        title="Fourteen barbers. One standard."
-        intro="Everyone here has their own style, but we all hold the same standard. Pick your barber or try someone new."
+        title="Meet the Barbers."
+        intro="Fourteen barbers, each with their own style. Same standard across the board."
       />
 
       <section className="panel reveal">
