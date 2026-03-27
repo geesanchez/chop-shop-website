@@ -90,6 +90,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="panel reveal">
+        <div className="panel__head">
+          <h2>What people are saying</h2>
+        </div>
+        <div className="grid grid--3">
+          {[
+            { name: "Armando", text: "Professional all around, always on time, perfectly blended fades and tapers. Highly recommend." },
+            { name: "Klirissa", text: "One of the best barbers we have encountered. Respectful, helpful, and exceeded our expectations." },
+            { name: "Derek", text: "Always the best in the game." },
+            { name: "Jose", text: "Did exactly what I asked for. Cut came out clean." },
+            { name: "James", text: "Tried something new and he made it happen exactly how I wanted it." },
+          ].map((review, i) => (
+            <article key={review.name} className={`card card--review reveal reveal-delay-${i + 1}`}>
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>&ldquo;{review.text}&rdquo;</p>
+              <p className="review-author">— {review.name}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="panel panel--dark reveal">
         <div className="panel__head">
           <h2>How it works</h2>

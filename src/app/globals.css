@@ -1061,6 +1061,33 @@ a {
   text-align: right;
 }
 
+/* ── Review Cards ─────────────────────── */
+
+.card--review {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.card--review p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.review-stars {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+}
+
+.review-author {
+  margin-top: var(--space-3);
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
 .service-note {
   margin-top: var(--space-4);
   font-size: 0.85rem;
