@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Visit",
+  title: "Contact",
   description:
     "Location, hours, and contact details for The Chop Shop barbershop in Watsonville, CA.",
   alternates: { canonical: "/visit" },
   openGraph: {
-    title: "Visit | The Chop Shop",
+    title: "Contact | The Chop Shop",
     description:
       "Location, hours, and contact details for The Chop Shop barbershop in Watsonville, CA.",
     url: "https://thechopshopwatsonville.com/visit",
@@ -20,7 +19,7 @@ export default function VisitPage() {
   return (
     <div className="page-stack">
       <PageHero
-        eyebrow="Visit"
+        eyebrow="Contact"
         title="Come through. We're on Main Street."
         intro="Here's where to find us, when we're open, and how to get in touch. Simple as that."
       />
@@ -69,19 +68,6 @@ export default function VisitPage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-      </section>
-
-      <section className="panel reveal">
-        <div className="visit-image">
-          <Image
-            src="/shop/storefront.jpeg"
-            alt="The Chop Shop storefront on Main Street in Watsonville"
-            width={800}
-            height={1067}
-            sizes="(min-width: 48rem) 60vw, 100vw"
-            loading="lazy"
-          />
-        </div>
       </section>
     </div>
   );

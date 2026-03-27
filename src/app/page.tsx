@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BooksyButton } from "@/components/booksy-button";
 import { siteContent } from "@/content/site";
 import { PiCalendarCheckBold, PiFootprintsBold, PiScissorsBold } from "react-icons/pi";
+import { GallerySlider } from "@/components/gallery-slider";
 
 export const metadata: Metadata = {
   title: "Barbershop in Watsonville, CA",
@@ -71,6 +72,21 @@ export default function HomePage() {
               <p>{point}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="panel reveal">
+        <div className="panel__head">
+          <h2>See the space</h2>
+          <p>
+            Our spot on Main Street — clean, comfortable, dialed in.
+          </p>
+        </div>
+        <GallerySlider />
+        <div className="panel__foot">
+          <Link className="button button--ghost" href="/gallery">
+            View Full Gallery
+          </Link>
         </div>
       </section>
 
