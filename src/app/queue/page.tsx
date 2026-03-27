@@ -25,39 +25,17 @@ export default function QueuePage() {
         showBooksy={false}
       />
 
-      <section className="panel reveal">
-        <div className="grid grid--2">
-          <article className="card card--tall">
-            <h2>Customer Remote Join</h2>
-            <p>
-              Customers can enter the queue before arriving and track their place
-              in line.
-            </p>
-            <a
-              className="button button--primary inline-cta"
-              href={siteContent.links.queueJoin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Remote Join
-            </a>
-          </article>
-
-          <article className="card card--tall">
-            <h2>Queue Landing</h2>
-            <p>
-              View the queue homepage and join the line remotely.
-            </p>
-            <a
-              className="button button--ghost inline-cta"
-              href={siteContent.links.queueLanding}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Queue Home
-            </a>
-          </article>
-        </div>
+      <section className="panel panel--note reveal" style={{ textAlign: "center" }}>
+        <p>Enter the queue before you arrive and track your place in line.</p>
+        <a
+          className="button button--primary"
+          href={siteContent.links.queueJoin}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ marginTop: "var(--space-4)", display: "inline-flex" }}
+        >
+          Join the Queue
+        </a>
       </section>
     </div>
   );
