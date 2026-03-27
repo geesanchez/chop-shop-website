@@ -100,7 +100,7 @@ export const siteContent = {
       name: "Kids Cut (Under 12)",
       summary: "Clean, age-appropriate cut for the little ones.",
       details: "Easy to maintain and built for active kids.",
-      price: "Starting at $20",
+      price: "Starting at $35",
     },
   ] satisfies ServiceItem[],
   barbers: [
