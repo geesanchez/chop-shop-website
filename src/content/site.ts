@@ -139,7 +139,7 @@ export const siteContent = {
       title: "Barber",
       years: 8,
       specialties: ["Fades", "Tapers", "Beard Sculpting"],
-      bio: "Cowboys fan. Ask him about lineup designs.",
+      bio: "Precise, looking for every little detail. The magic touch.",
       photo: "/francisco.JPG",
     },
     {
