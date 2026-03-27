@@ -1,7 +1,3 @@
-"use client";
-
-import { useRef, useEffect, useCallback } from "react";
-
 const reviews = [
   { name: "Armando", text: "Professional all around, always on time, perfectly blended fades and tapers. Highly recommend." },
   { name: "Klirissa", text: "One of the best barbers we have encountered. Respectful, helpful, and exceeded our expectations." },
@@ -10,38 +6,24 @@ const reviews = [
   { name: "James", text: "Tried something new and he made it happen exactly how I wanted it." },
 ];
 
+function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
+  return (
+    <article className="review-card">
+      <div className="review-stars" aria-hidden="true">★★★★★</div>
+      <p>&ldquo;{review.text}&rdquo;</p>
+      <p className="review-author">&mdash; {review.name}</p>
+    </article>
+  );
+}
+
 export function ReviewSlider() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const indexRef = useRef(0);
-
-  const scrollTo = useCallback((index: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const slide = track.children[index] as HTMLElement | undefined;
-    if (!slide) return;
-    track.scrollTo({ left: slide.offsetLeft, behavior: "smooth" });
-    indexRef.current = index;
-  }, []);
-
-  const next = useCallback(() => {
-    const i = indexRef.current >= reviews.length - 1 ? 0 : indexRef.current + 1;
-    scrollTo(i);
-  }, [scrollTo]);
-
-  useEffect(() => {
-    const id = setInterval(next, 4000);
-    return () => clearInterval(id);
-  }, [next]);
+  const doubled = [...reviews, ...reviews];
 
   return (
-    <div className="review-slider">
-      <div className="review-slider__track" ref={trackRef}>
-        {reviews.map((review) => (
-          <article key={review.name} className="card card--review review-slider__slide">
-            <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p>&ldquo;{review.text}&rdquo;</p>
-            <p className="review-author">&mdash; {review.name}</p>
-          </article>
+    <div className="review-marquee">
+      <div className="review-marquee__track">
+        {doubled.map((review, i) => (
+          <ReviewCard key={`${review.name}-${i}`} review={review} />
         ))}
       </div>
     </div>
