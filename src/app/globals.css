@@ -1061,47 +1061,50 @@ a {
   text-align: right;
 }
 
-/* ── Review Slider ────────────────────── */
+/* ── Review Marquee ───────────────────── */
 
-.review-slider {
-  position: relative;
+.review-marquee {
   overflow: hidden;
+  width: 100%;
 }
 
-.review-slider__track {
+.review-marquee__track {
   display: flex;
-  gap: var(--space-4);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: var(--space-2) 0;
+  gap: 20px;
+  width: max-content;
+  animation: marquee 30s linear infinite;
 }
 
-.review-slider__track::-webkit-scrollbar {
-  display: none;
+.review-marquee__track:hover {
+  animation-play-state: paused;
 }
 
-.review-slider__slide {
-  flex: 0 0 min(85%, 340px);
-  scroll-snap-align: center;
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.card--review {
-  text-align: center;
-  padding: var(--space-6);
+.review-card {
+  min-width: 300px;
+  max-width: 340px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  padding: var(--space-6) var(--space-5);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
 }
 
-.card--review p {
-  font-size: 0.95rem;
-  line-height: 1.5;
+.review-card p {
+  font-size: 0.93rem;
+  line-height: 1.6;
   color: var(--color-muted);
 }
 
 .review-stars {
   color: var(--color-accent);
-  font-size: 1.2rem;
-  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
   margin-bottom: var(--space-3);
 }
 
