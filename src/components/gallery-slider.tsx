@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useCallback } from "react";
 import { PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
 
 const slides = [
@@ -35,10 +35,6 @@ export function GallerySlider() {
     scrollTo(i);
   }, [scrollTo]);
 
-  useEffect(() => {
-    const id = setInterval(next, 4000);
-    return () => clearInterval(id);
-  }, [next]);
 
   return (
     <div className="gallery-slider">
