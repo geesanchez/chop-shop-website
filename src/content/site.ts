@@ -7,11 +7,16 @@ export type ServiceItem = {
   name: string;
   summary: string;
   details: string;
+  price: string;
 };
 
 export type BarberProfile = {
   name: string;
   title: string;
+  years: number;
+  specialties: string[];
+  bio: string;
+  photo?: string;
 };
 
 export type HourBlock = {
@@ -30,7 +35,7 @@ export const siteContent = {
     { href: "/services", label: "Services" },
     { href: "/barbers", label: "Barbers" },
     { href: "/gallery", label: "Gallery" },
-    { href: "/visit", label: "Visit" },
+    { href: "/visit", label: "Contact" },
   ] satisfies NavigationItem[],
   links: {
     booksyBusiness: "https://booksy.com/en-us/dl/show-business/1482098",
@@ -62,51 +67,152 @@ export const siteContent = {
   ],
   services: [
     {
-      name: "Precision Haircut",
-      summary: "Modern or classic cut shaped to your head profile.",
+      name: "Classic Haircut",
+      summary: "Modern or classic cut tailored to your style.",
       details: "Includes consultation, clipper and shear work, and detailed finishing.",
+      price: "Starting at $35",
     },
     {
-      name: "Skin Fade & Blend",
-      summary: "Tight transitions with clean graduation and edge control.",
-      details: "Ideal for low, mid, or high fades with clean symmetry throughout.",
+      name: "Skin Fade",
+      summary: "Clean fade with smooth transitions at any height.",
+      details: "Low, mid, or high fade with precision blending throughout.",
+      price: "Starting at $35",
     },
     {
-      name: "Beard Sculpt",
-      summary: "Line-up and bulk control with face-shape balance.",
-      details: "Focused beard detailing for a crisp finish without harsh lines.",
+      name: "Beard Trim & Line",
+      summary: "Shape-up and detail work for a clean beard.",
+      details: "Line-up, trimming, and edge control for a polished finish.",
+      price: "Starting at $20",
     },
     {
-      name: "Kids & Teen Cuts",
-      summary: "Age-appropriate cuts with polished, durable shape.",
-      details: "Built for school and sports routines while staying easy to maintain.",
+      name: "The Works (Cut + Beard)",
+      summary: "Full haircut and beard service in one sitting.",
+      details: "Complete grooming package — head to chin.",
+      price: "Starting at $50",
     },
     {
-      name: "Line-Up Refresh",
-      summary: "Quick cleanup for edges, neckline, and overall shape.",
-      details: "Perfect between full services to keep your look fresh.",
+      name: "Hot Towel Shave",
+      summary: "Traditional straight razor shave with hot towel.",
+      details: "Relaxing shave experience with premium products.",
+      price: "Starting at $25",
     },
     {
-      name: "Occasion Styling",
-      summary: "Sharper finish for weddings, events, and photo days.",
-      details: "Extra detailing and product styling for camera-ready structure.",
+      name: "Kids Cut (Under 12)",
+      summary: "Clean, age-appropriate cut for the little ones.",
+      details: "Easy to maintain and built for active kids.",
+      price: "Starting at $20",
     },
   ] satisfies ServiceItem[],
   barbers: [
-    { name: "Gavino", title: "Owner / Barber" },
-    { name: "Julio", title: "Barber" },
-    { name: "Beto", title: "Barber" },
-    { name: "Danny", title: "Barber" },
-    { name: "Francisco", title: "Barber" },
-    { name: "Nacho", title: "Barber" },
-    { name: "Luis", title: "Barber" },
-    { name: "Eduardo", title: "Barber" },
-    { name: "Jose \"Sleepy\"", title: "Barber" },
-    { name: "Emilio", title: "Barber" },
-    { name: "Jesus", title: "Barber" },
-    { name: "Jose", title: "Barber" },
-    { name: "Adrian", title: "Barber" },
-    { name: "Zeke", title: "Barber" },
+    {
+      name: "Gavino",
+      title: "Owner / Barber",
+      years: 15,
+      specialties: ["Fades", "Tapers", "Beard Sculpting"],
+      bio: "Built The Chop Shop from the ground up. Watsonville born and raised.",
+    },
+    {
+      name: "Julio",
+      title: "Barber",
+      years: 10,
+      specialties: ["Skin Fades", "Designs", "Lineups"],
+      bio: "Known for sharp lineups. If you want details, he's your guy.",
+    },
+    {
+      name: "Beto",
+      title: "Barber",
+      years: 8,
+      specialties: ["Classic Cuts", "Tapers", "Beard Trims"],
+      bio: "Old school meets new school. Clean cuts every time.",
+      photo: "/beto-img.png",
+    },
+    {
+      name: "Danny",
+      title: "Barber",
+      years: 6,
+      specialties: ["Fades", "Kids' Cuts", "Razor Work"],
+      bio: "Great with kids and first-timers. Patient and precise.",
+      photo: "/danny-img.png",
+    },
+    {
+      name: "Francisco",
+      title: "Barber",
+      years: 8,
+      specialties: ["Fades", "Tapers", "Beard Sculpting"],
+      bio: "Cowboys fan. Ask him about lineup designs.",
+      photo: "/francisco.JPG",
+    },
+    {
+      name: "Nacho",
+      title: "Barber",
+      years: 5,
+      specialties: ["Modern Fades", "Textured Crops", "Lineups"],
+      bio: "Always up on the latest trends. Clean and creative.",
+      photo: "/nacho-img.png",
+    },
+    {
+      name: "Luis",
+      title: "Barber",
+      years: 7,
+      specialties: ["Skin Fades", "Beard Shaping", "Razor Lines"],
+      bio: "Consistent and reliable. Your cut looks the same every visit.",
+    },
+    {
+      name: "Eduardo",
+      title: "Barber",
+      years: 4,
+      specialties: ["Fades", "Tapers", "Hair Designs"],
+      bio: "Detail-oriented with a steady hand. Big on clean edges.",
+      photo: "/Eduardo-img.JPEG",
+    },
+    {
+      name: "Jose \"Sleepy\"",
+      title: "Barber",
+      years: 9,
+      specialties: ["Fades", "Straight Razor Shaves", "Beard Work"],
+      bio: "Don't let the name fool you — sharpest razor in the shop.",
+      photo: "/sleepy-img.JPEG",
+    },
+    {
+      name: "Emilio",
+      title: "Barber",
+      years: 3,
+      specialties: ["Fades", "Lineups", "Kids' Cuts"],
+      bio: "Youngest on the crew but the skills speak for themselves.",
+      photo: "/emilio.JPEG",
+    },
+    {
+      name: "Jesus",
+      title: "Barber",
+      years: 6,
+      specialties: ["Classic Cuts", "Fades", "Beard Trims"],
+      bio: "Low-key and consistent. Regulars swear by him.",
+      photo: "/jesus-img.JPG",
+    },
+    {
+      name: "Jose",
+      title: "Barber",
+      years: 5,
+      specialties: ["Tapers", "Fades", "Line Work"],
+      bio: "Smooth fades, every single time. No shortcuts.",
+      photo: "/jose-img.png",
+    },
+    {
+      name: "Adrian",
+      title: "Barber",
+      years: 4,
+      specialties: ["Skin Fades", "Designs", "Textured Cuts"],
+      bio: "Creative with the clippers. Loves a challenge.",
+      photo: "/adrian-img.png",
+    },
+    {
+      name: "Zeke",
+      title: "Barber",
+      years: 3,
+      specialties: ["Fades", "Tapers", "Lineups"],
+      bio: "Hungry to be the best. Improving every day.",
+      photo: "/zeke-img.png",
+    },
   ] satisfies BarberProfile[],
 };
 
@@ -170,6 +276,8 @@ export const structuredData = {
         name: s.name,
         description: s.summary,
       },
+      price: s.price.replace(/[^0-9]/g, ""),
+      priceCurrency: "USD",
     })),
   },
 };

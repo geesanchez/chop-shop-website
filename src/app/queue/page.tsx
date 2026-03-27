@@ -46,8 +46,7 @@ export default function QueuePage() {
           <article className="card card--tall">
             <h2>Queue Landing</h2>
             <p>
-              Access the queue app home for kiosk, staff, display, and remote join
-              links.
+              View the queue homepage and join the line remotely.
             </p>
             <a
               className="button button--ghost inline-cta"

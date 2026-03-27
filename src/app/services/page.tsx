@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
+import { BooksyButton } from "@/components/booksy-button";
 import { siteContent } from "@/content/site";
-import {
-  PiScissorsBold,
-  PiWaveSineBold,
-  PiKnifeBold,
-  PiStarBold,
-  PiSparkle,
-  PiCrownBold,
-} from "react-icons/pi";
-import type { IconType } from "react-icons";
+import { PiCheckBold } from "react-icons/pi";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -24,15 +17,6 @@ export const metadata: Metadata = {
   },
 };
 
-const serviceIcons: Record<string, IconType> = {
-  "Precision Haircut": PiScissorsBold,
-  "Skin Fade & Blend": PiWaveSineBold,
-  "Beard Sculpt": PiKnifeBold,
-  "Kids & Teen Cuts": PiStarBold,
-  "Line-Up Refresh": PiSparkle,
-  "Occasion Styling": PiCrownBold,
-};
-
 export default function ServicesPage() {
   return (
     <div className="page-stack">
@@ -44,31 +28,28 @@ export default function ServicesPage() {
 
       <section className="panel reveal">
         <h2 className="sr-only">Our Services</h2>
-        <div className="grid grid--2">
-          {siteContent.services.map((service, i) => {
-            const Icon = serviceIcons[service.name] || PiScissorsBold;
-            return (
-              <article
-                key={service.name}
-                className={`card card--service reveal reveal-delay-${i + 1}`}
-              >
-                <span className="service-icon" aria-hidden="true">
-                  <Icon size={24} />
-                </span>
-                <h3>{service.name}</h3>
-                <p>{service.summary}</p>
-                <p className="muted">{service.details}</p>
-              </article>
-            );
-          })}
+        <div className="service-list">
+          {siteContent.services.map((service, i) => (
+            <article
+              key={service.name}
+              className={`service-row reveal reveal-delay-${i + 1}`}
+            >
+              <span className="service-row__check" aria-hidden="true">
+                <PiCheckBold size={18} />
+              </span>
+              <h3 className="service-row__name">{service.name}</h3>
+              <span className="service-row__price">{service.price}</span>
+            </article>
+          ))}
         </div>
+        <p className="service-note">* Prices may vary by barber. Check Booksy for exact pricing.</p>
       </section>
 
       <section className="panel panel--note reveal">
         <p>
-          Pricing depends on the cut and how much work goes into it. Book on
-          Booksy to see what&apos;s open and lock in your time.
+          Book on Booksy to see what&apos;s open and lock in your time.
         </p>
+        <BooksyButton className="service-cta" />
       </section>
     </div>
   );

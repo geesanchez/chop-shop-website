@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { siteContent } from "@/content/site";
 
@@ -36,16 +37,40 @@ export default function BarbersPage() {
       />
 
       <section className="panel reveal">
-        <div className="grid grid--3">
+        <div className="grid grid--barbers">
           {siteContent.barbers.map((barber, i) => (
             <article
               key={barber.name}
-              className={`card card--barber reveal reveal-delay-${i + 1}`}
-            >              <span className="avatar" aria-hidden="true">
-                {initialsFromName(barber.name)}
-              </span>
-              <h2>{barber.name}</h2>
-              <p className="muted strong">{barber.title}</p>
+              className={`card card--barber-bio reveal reveal-delay-${i + 1}`}
+            >
+              {barber.photo ? (
+                <div className="barber-photo">
+                  <Image
+                    src={barber.photo}
+                    alt={barber.name}
+                    width={280}
+                    height={280}
+                    style={{ objectFit: "cover" }}
+                  />
+                </div>
+              ) : (
+                <div className="barber-avatar-lg" aria-hidden="true">
+                  {initialsFromName(barber.name)}
+                </div>
+              )}
+
+              <div className="barber-info">
+                <h2>{barber.name}</h2>
+                <p className="barber-title">{barber.title}</p>
+
+                <div className="barber-specialties">
+                  {barber.specialties.map((s) => (
+                    <span key={s} className="tag">{s}</span>
+                  ))}
+                </div>
+
+                <p className="barber-bio">{barber.bio}</p>
+              </div>
             </article>
           ))}
         </div>
