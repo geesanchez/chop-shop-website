@@ -22,8 +22,8 @@ export default function ServicesPage() {
     <div className="page-stack">
       <PageHero
         eyebrow="Services"
-        title="What we do."
-        intro="Haircuts, fades, beard work, kids cuts — nothing we haven't done a thousand times. Here's the full menu."
+        title="Services & Pricing."
+        intro="Fades, cuts, beard work, and more. Here's what we offer."
       />
 
       <section className="panel reveal">
