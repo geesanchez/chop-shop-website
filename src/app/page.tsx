@@ -5,6 +5,7 @@ import { BooksyButton } from "@/components/booksy-button";
 import { siteContent } from "@/content/site";
 import { PiCalendarCheckBold, PiFootprintsBold, PiScissorsBold } from "react-icons/pi";
 import { GallerySlider } from "@/components/gallery-slider";
+import { ReviewSlider } from "@/components/review-slider";
 
 export const metadata: Metadata = {
   title: "Barbershop in Watsonville, CA",
@@ -94,21 +95,7 @@ export default function HomePage() {
         <div className="panel__head">
           <h2>What people are saying</h2>
         </div>
-        <div className="grid grid--3">
-          {[
-            { name: "Armando", text: "Professional all around, always on time, perfectly blended fades and tapers. Highly recommend." },
-            { name: "Klirissa", text: "One of the best barbers we have encountered. Respectful, helpful, and exceeded our expectations." },
-            { name: "Derek", text: "Always the best in the game." },
-            { name: "Jose", text: "Did exactly what I asked for. Cut came out clean." },
-            { name: "James", text: "Tried something new and he made it happen exactly how I wanted it." },
-          ].map((review, i) => (
-            <article key={review.name} className={`card card--review reveal reveal-delay-${i + 1}`}>
-              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p>&ldquo;{review.text}&rdquo;</p>
-              <p className="review-author">— {review.name}</p>
-            </article>
-          ))}
-        </div>
+        <ReviewSlider />
       </section>
 
       <section className="panel panel--dark reveal">

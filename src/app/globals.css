@@ -1061,7 +1061,31 @@ a {
   text-align: right;
 }
 
-/* ── Review Cards ─────────────────────── */
+/* ── Review Slider ────────────────────── */
+
+.review-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.review-slider__track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: var(--space-2) 0;
+}
+
+.review-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.review-slider__slide {
+  flex: 0 0 min(85%, 340px);
+  scroll-snap-align: center;
+}
 
 .card--review {
   text-align: center;
