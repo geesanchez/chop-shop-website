@@ -5,7 +5,6 @@ import { BooksyButton } from "@/components/booksy-button";
 import { siteContent } from "@/content/site";
 import { PiCalendarCheckBold, PiFootprintsBold, PiScissorsBold } from "react-icons/pi";
 import { GallerySlider } from "@/components/gallery-slider";
-import { ReviewSlider } from "@/components/review-slider";
 
 export const metadata: Metadata = {
   title: "Barbershop in Watsonville, CA",
@@ -89,13 +88,6 @@ export default function HomePage() {
             View Full Gallery
           </Link>
         </div>
-      </section>
-
-      <section className="panel reveal">
-        <div className="panel__head">
-          <h2>What people are saying</h2>
-        </div>
-        <ReviewSlider />
       </section>
 
       <section className="panel panel--dark reveal">
