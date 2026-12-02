@@ -8,7 +8,9 @@ import { GallerySlider } from "@/components/gallery-slider";
 import { ReviewMarquee } from "@/components/review-marquee";
 
 export const metadata: Metadata = {
-  title: "Barbershop in Watsonville, CA",
+  title: {
+    absolute: "The Chop Shop | Barbershop in Watsonville, CA",
+  },
   description:
     "The Chop Shop is a barbershop on Main Street in Watsonville, CA. Haircuts, fades, lineups, and beard work. Book on Booksy or walk in.",
   alternates: { canonical: "/" },
@@ -29,7 +31,7 @@ const valueIcons = [
 export default function HomePage() {
   return (
     <div className="page-stack">
-      <section className="hero reveal">
+      <section className="hero">
         <div className="hero__content">
           <p className="hero__eyebrow">Watsonville, California</p>
           <h1>{siteContent.heroStatement}</h1>
@@ -40,6 +42,11 @@ export default function HomePage() {
               Join Walk-In Queue
             </Link>
           </div>
+          <nav aria-label="Quick links" className="quick-links-bar">
+            <Link href="/services">Services &amp; Pricing</Link>
+            <Link href="/barbers">Meet the Barbers</Link>
+            <Link href="/visit">Hours &amp; Directions</Link>
+          </nav>
         </div>
         <div className="hero__image">
           <Image
@@ -64,13 +71,16 @@ export default function HomePage() {
         <div className="grid grid--3">
           {siteContent.valuePoints.map((point, i) => (
             <article
-              key={point}
+              key={point.text}
               className={`card reveal reveal-delay-${i + 1}`}
             >
               <span className="value-icon" aria-hidden="true">
                 {valueIcons[i]}
               </span>
-              <p>{point}</p>
+              <p>{point.text}</p>
+              <Link className="card-inline-link" href={point.href}>
+                {point.linkLabel} &rarr;
+              </Link>
             </article>
           ))}
         </div>
@@ -118,8 +128,9 @@ export default function HomePage() {
           <article className="card card--tall">
             <h3>Walk-Ins</h3>
             <p>
-              No appointment? No problem. Jump on the queue from your phone
-              and we&apos;ll hold your spot.
+              No appointment? Join the remote walk-in queue from your phone
+              (quick SMS verification required) and track your live spot before
+              heading over.
             </p>
             <Link className="button button--ghost inline-cta" href="/queue">
               Queue Details
