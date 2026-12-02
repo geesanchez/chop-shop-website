@@ -41,7 +41,7 @@ export default function QueuePage() {
         >
           Join the Queue
         </a>
-        <p className="service-note">
+        <p className="service-note" style={{ marginInline: "auto" }}>
           Wait times are live estimates and may vary. Queue opens during shop
           hours (Tue–Fri 10 AM – 6 PM, Sat 10 AM – 3 PM).
         </p>
