@@ -252,6 +252,7 @@ export const siteContent = {
     {
       name: "Edgar",
       title: "Barber",
+      booksyUrl: "https://booksy.com/en-us/dl/show-business/554200?utm_medium=c2c_referral",
     },
   ] satisfies BarberProfile[],
 };
