@@ -13,12 +13,13 @@ export type ServiceItem = {
 export type BarberProfile = {
   name: string;
   title: string;
-  years: number;
-  specialties: string[];
-  bio: string;
+  years?: number;
+  specialties?: string[];
+  bio?: string;
   photo?: string;
   booksyName?: string;
   booksyUrl?: string;
+  walkInAndShopBookings?: boolean;
 };
 
 export type HourBlock = {
@@ -81,7 +82,7 @@ export const siteContent = {
       linkLabel: "See How Walk-Ins Work",
     },
     {
-      text: "Fourteen barbers, fourteen styles, one standard",
+      text: "A crew of barbers with a range of styles",
       href: "/barbers",
       linkLabel: "Meet the Barbers",
     },
@@ -175,6 +176,7 @@ export const siteContent = {
       specialties: ["Modern Fades", "Textured Crops", "Lineups"],
       bio: "Always up on the latest trends. Clean and creative.",
       photo: "/nacho-img.png",
+      walkInAndShopBookings: true,
     },
     {
       name: "Luis",
@@ -182,6 +184,7 @@ export const siteContent = {
       years: 7,
       specialties: ["Skin Fades", "Beard Shaping", "Razor Lines"],
       bio: "Consistent and reliable. Your cut looks the same every visit.",
+      walkInAndShopBookings: true,
     },
     {
       name: "Eduardo",
@@ -190,6 +193,7 @@ export const siteContent = {
       specialties: ["Fades", "Tapers", "Hair Designs"],
       bio: "Detail-oriented with a steady hand. Big on clean edges.",
       photo: "/Eduardo-img.JPEG",
+      walkInAndShopBookings: true,
     },
     {
       name: "Jose \"Sleepy\"",
@@ -216,6 +220,7 @@ export const siteContent = {
       specialties: ["Classic Cuts", "Fades", "Beard Trims"],
       bio: "Low-key and consistent. Regulars swear by him.",
       photo: "/jesus-img.JPG",
+      walkInAndShopBookings: true,
     },
     {
       name: "Jose",
@@ -224,6 +229,7 @@ export const siteContent = {
       specialties: ["Tapers", "Fades", "Line Work"],
       bio: "Smooth fades, every single time. No shortcuts.",
       photo: "/jose-img.png",
+      walkInAndShopBookings: true,
     },
     {
       name: "Adrian",
@@ -232,6 +238,7 @@ export const siteContent = {
       specialties: ["Skin Fades", "Designs", "Textured Cuts"],
       bio: "Creative with the clippers. Loves a challenge.",
       photo: "/adrian-img.png",
+      walkInAndShopBookings: true,
     },
     {
       name: "Zeke",
@@ -241,6 +248,10 @@ export const siteContent = {
       bio: "Hungry to be the best. Improving every day.",
       photo: "/zeke-img.png",
       booksyUrl: "https://booksy.com/en-us/309148_zekedabarber-the-chop-shop_barber-shop_134713_watsonville",
+    },
+    {
+      name: "Edgar",
+      title: "Barber",
     },
   ] satisfies BarberProfile[],
 };

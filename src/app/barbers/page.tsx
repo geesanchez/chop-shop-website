@@ -4,15 +4,16 @@ import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { siteContent } from "@/content/site";
 
+const barberCount = siteContent.barbers.length;
+const description = `Meet the ${barberCount} barbers at The Chop Shop in Watsonville, CA. Skilled in fades, tapers, beard sculpting, and every modern style.`;
+
 export const metadata: Metadata = {
   title: "Our Barbers",
-  description:
-    "Meet the 14 barbers at The Chop Shop in Watsonville, CA. Skilled in fades, tapers, beard sculpting, and every modern style.",
+  description,
   alternates: { canonical: "/barbers" },
   openGraph: {
     title: "Our Barbers | The Chop Shop",
-    description:
-      "Meet the 14 barbers at The Chop Shop in Watsonville, CA. Skilled in fades, tapers, beard sculpting, and every modern style.",
+    description,
     url: "https://thechopshopwatsonville.com/barbers",
   },
 };
@@ -34,7 +35,7 @@ export default function BarbersPage() {
       <PageHero
         eyebrow="The Crew"
         title="Meet the Barbers."
-        intro="Fourteen barbers, each with their own style. Book select barbers on Booksy or join the walk-in queue for the next open chair."
+        intro={`${barberCount} barbers, each with their own style. Book select barbers on Booksy or join the walk-in queue for the next open chair.`}
       />
 
       <section className="panel panel--note">
@@ -94,17 +95,19 @@ export default function BarbersPage() {
                   <p className="barber-booksy-badge">
                     Booksy: {barber.booksyName}
                   </p>
-                ) : (
+                ) : barber.walkInAndShopBookings ? (
                   <p className="barber-walkin-note">Walk-ins &amp; shop bookings</p>
-                )}
+                ) : null}
 
-                <div className="barber-specialties">
-                  {barber.specialties.map((s) => (
-                    <span key={s} className="tag">{s}</span>
-                  ))}
-                </div>
+                {barber.specialties?.length ? (
+                  <div className="barber-specialties">
+                    {barber.specialties.map((s) => (
+                      <span key={s} className="tag">{s}</span>
+                    ))}
+                  </div>
+                ) : null}
 
-                <p className="barber-bio">{barber.bio}</p>
+                {barber.bio ? <p className="barber-bio">{barber.bio}</p> : null}
               </div>
             </article>
           ))}
