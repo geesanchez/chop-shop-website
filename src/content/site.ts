@@ -17,12 +17,17 @@ export type BarberProfile = {
   specialties: string[];
   bio: string;
   photo?: string;
+  booksyName?: string;
 };
 
 export type HourBlock = {
   days: string;
   hours: string;
 };
+
+const queueBaseUrl = (
+  process.env.NEXT_PUBLIC_QUEUE_URL || "https://queue.thechopshopwatsonville.com"
+).replace(/\/$/, "");
 
 export const siteContent = {
   businessName: "The Chop Shop",
@@ -35,14 +40,17 @@ export const siteContent = {
     { href: "/services", label: "Services" },
     { href: "/barbers", label: "Barbers" },
     { href: "/gallery", label: "Gallery" },
+    { href: "/queue", label: "Walk-In Queue" },
     { href: "/visit", label: "Contact" },
   ] satisfies NavigationItem[],
   links: {
     booksyBusiness: "https://booksy.com/en-us/dl/show-business/1482098",
-    queueLanding: "https://queue.thechopshopwatsonville.com/",
-    queueJoin: "https://queue.thechopshopwatsonville.com/join",
+    queueLanding: `${queueBaseUrl}/`,
+    queueJoin: `${queueBaseUrl}/join`,
+    queuePrivacy: `${queueBaseUrl}/privacy`,
+    queueTerms: `${queueBaseUrl}/terms`,
     instagram: "https://www.instagram.com/the_chopshop_barbershop_/",
-    map: "https://maps.google.com/?q=501b+Main+St+Watsonville+CA+95076",
+    map: "https://www.google.com/maps/search/?api=1&query=The+Chop+Shop+Barbershop+501b+Main+St+Watsonville+CA+95076",
     phoneHref: "tel:8313191824",
   },
   location: {
@@ -61,9 +69,21 @@ export const siteContent = {
     "ATM on-site",
   ],
   valuePoints: [
-    "Book your spot in seconds on Booksy",
-    "Walk-ins welcome — join the queue from your phone",
-    "Fourteen barbers, fourteen styles, one standard",
+    {
+      text: "Book your spot in seconds on Booksy",
+      href: "/services",
+      linkLabel: "View Services & Pricing",
+    },
+    {
+      text: "Walk-ins welcome — join the queue from your phone",
+      href: "/queue",
+      linkLabel: "See How Walk-Ins Work",
+    },
+    {
+      text: "Fourteen barbers, fourteen styles, one standard",
+      href: "/barbers",
+      linkLabel: "Meet the Barbers",
+    },
   ],
   services: [
     {
@@ -110,6 +130,7 @@ export const siteContent = {
       years: 15,
       specialties: ["Fades", "Tapers", "Beard Sculpting"],
       bio: "Built The Chop Shop from the ground up. Watsonville born and raised.",
+      booksyName: "Gavino Varela Jr - The Chop Shop",
     },
     {
       name: "Julio",
@@ -125,6 +146,7 @@ export const siteContent = {
       specialties: ["Classic Cuts", "Tapers", "Beard Trims"],
       bio: "Old school meets new school. Clean cuts every time.",
       photo: "/beto-img.png",
+      booksyName: "BetoDBarber @ THE CHOP SHOP",
     },
     {
       name: "Danny",
@@ -141,6 +163,7 @@ export const siteContent = {
       specialties: ["Fades", "Tapers", "Beard Sculpting"],
       bio: "Precise, looking for every little detail. The magic touch.",
       photo: "/francisco.JPG",
+      booksyName: "FF The Barber",
     },
     {
       name: "Nacho",
@@ -172,6 +195,7 @@ export const siteContent = {
       specialties: ["Fades", "Straight Razor Shaves", "Beard Work"],
       bio: "Don't let the name fool you — sharpest razor in the shop.",
       photo: "/sleepy-img.JPEG",
+      booksyName: "Sleepy2Faded",
     },
     {
       name: "Emilio",
@@ -180,6 +204,7 @@ export const siteContent = {
       specialties: ["Fades", "Lineups", "Kids' Cuts"],
       bio: "Youngest on the crew but the skills speak for themselves.",
       photo: "/emilio.JPEG",
+      booksyName: "Emilio2Blurry",
     },
     {
       name: "Jesus",
@@ -228,6 +253,7 @@ export const structuredData = {
   priceRange: "$$",
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card",
+  hasMap: siteContent.links.map,
   address: {
     "@type": "PostalAddress",
     streetAddress: "501b Main St",
