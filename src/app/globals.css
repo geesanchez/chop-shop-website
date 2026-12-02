@@ -76,19 +76,20 @@ a {
 /* ── Accessibility ────────────────────── */
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   inset-inline-start: var(--space-4);
   top: -100%;
   background: var(--color-accent);
   color: #000;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
-  z-index: 100;
+  z-index: 200;
   font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
 }
 
 .skip-link:focus-visible {
-  top: var(--space-4);
+  top: var(--space-3);
 }
 
 :focus-visible {
@@ -198,17 +199,21 @@ a {
   transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
   color: var(--color-text);
-  border-color: rgba(217, 164, 27, 0.5);
-  background: rgba(30, 30, 30, 0.98);
+  border-color: var(--color-accent);
+  background: rgba(217, 164, 27, 0.14);
+}
+
+.site-nav a:hover {
   transform: translateY(-1px);
 }
 
 /* ── Mobile Menu ──────────────────────── */
 
 .mobile-toggle {
-  display: none;
+  display: flex;
   min-height: 44px;
   min-width: 44px;
   align-items: center;
@@ -341,7 +346,8 @@ a {
   transition: color 0.15s ease;
 }
 
-.mobile-nav-list a:hover {
+.mobile-nav-list a:hover,
+.mobile-nav-list a[aria-current="page"] {
   color: var(--color-accent);
 }
 
@@ -927,23 +933,17 @@ a {
 
 /* ── Responsive ───────────────────────── */
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .desktop-only {
     display: inline-flex;
   }
 
   .mobile-toggle {
-    display: none !important;
+    display: none;
   }
+}
 
-  .site-header__inner {
-    gap: var(--space-4);
-  }
-
-  .top-cta {
-    flex-shrink: 0;
-  }
-
+@media (min-width: 48rem) {
   .grid--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -991,10 +991,6 @@ a {
 }
 
 @media (max-width: 47.999rem) {
-  .mobile-toggle {
-    display: flex;
-  }
-
   .brand__meta strong {
     font-size: 1.2rem;
   }
@@ -1068,6 +1064,30 @@ a {
   min-width: 0;
 }
 
+.review-marquee__controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-3);
+}
+
+.review-marquee__toggle {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgba(20, 20, 20, 0.9);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.review-marquee__toggle:hover {
+  border-color: var(--color-accent);
+  background: rgba(217, 164, 27, 0.14);
+}
+
 .review-marquee {
   overflow: hidden;
   min-width: 0;
@@ -1080,8 +1100,93 @@ a {
   animation: reviewScroll 28s linear infinite;
 }
 
-.review-marquee__inner:hover {
+.review-marquee__group {
+  display: flex;
+  gap: 20px;
+}
+
+.review-marquee__inner:hover,
+.review-marquee__inner--paused {
   animation-play-state: paused;
+}
+
+/* ── Quick Links, Barber Badges, Queue Steps & Footer Links ── */
+
+.quick-links-bar {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.quick-links-bar a,
+.card-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.quick-links-bar a:hover,
+.card-inline-link:hover {
+  color: #f0c95c;
+}
+
+.barber-booksy-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: rgba(217, 164, 27, 0.12);
+  border: 1px solid rgba(217, 164, 27, 0.35);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+.barber-booksy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.barber-walkin-note {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.queue-steps {
+  list-style-position: inside;
+  max-inline-size: 52ch;
+  margin: var(--space-4) auto 0;
+  display: grid;
+  gap: var(--space-3);
+  text-align: left;
+  color: var(--color-muted);
+}
+
+.footer-links-row {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.footer-links-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  transition: color 0.18s ease;
+}
+
+.footer-links-row a:hover {
+  color: var(--color-accent);
 }
 
 @keyframes reviewScroll {

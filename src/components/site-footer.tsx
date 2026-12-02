@@ -27,10 +27,10 @@ export function SiteFooter() {
               href={siteContent.links.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Follow us on Instagram"
             >
-              <PiInstagramLogoBold size={22} />
+              <PiInstagramLogoBold size={22} aria-hidden="true" />
               <span>@the_chopshop_barbershop_</span>
+              <span className="sr-only"> on Instagram (opens in new tab)</span>
             </a>
           </p>
         </section>
@@ -45,6 +45,25 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          <nav aria-label="Footer navigation" className="footer-links-row">
+            <Link href="/services">Services &amp; Pricing</Link>
+            <Link href="/barbers">Barbers</Link>
+            <Link href="/visit">Contact</Link>
+            <a
+              href={siteContent.links.queuePrivacy}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy
+            </a>
+            <a
+              href={siteContent.links.queueTerms}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Terms
+            </a>
+          </nav>
         </section>
 
         <section aria-label="Quick actions">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { BooksyButton } from "@/components/booksy-button";
 import { MobileNav } from "@/components/mobile-nav";
+import { NavLinks } from "@/components/nav-links";
 import { siteContent } from "@/content/site";
 
 export function SiteHeader() {
@@ -27,13 +28,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="site-nav-wrap desktop-only">
-          <ul className="site-nav">
-            {siteContent.navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks />
         </nav>
 
         <BooksyButton className="top-cta desktop-only" label="Booksy" />
