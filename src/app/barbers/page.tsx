@@ -80,7 +80,17 @@ export default function BarbersPage() {
                 <h2>{barber.name}</h2>
                 <p className="barber-title">{barber.title}</p>
 
-                {barber.booksyName ? (
+                {barber.booksyUrl ? (
+                  <a
+                    className="barber-booksy-badge barber-booksy-link"
+                    href={barber.booksyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book {barber.name} on Booksy
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : barber.booksyName ? (
                   <p className="barber-booksy-badge">
                     Booksy: {barber.booksyName}
                   </p>

@@ -35,13 +35,13 @@ export function ReviewMarquee() {
         <button
           type="button"
           className="review-marquee__toggle"
-          aria-pressed={paused}
+          aria-controls="review-marquee"
           onClick={() => setPaused((prev) => !prev)}
         >
           {paused ? "Resume reviews" : "Pause reviews"}
         </button>
       </div>
-      <div className="review-marquee">
+      <div id="review-marquee" className="review-marquee">
         <div
           className={`review-marquee__inner ${paused ? "review-marquee__inner--paused" : ""}`}
         >

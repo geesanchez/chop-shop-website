@@ -18,6 +18,7 @@ export type BarberProfile = {
   bio: string;
   photo?: string;
   booksyName?: string;
+  booksyUrl?: string;
 };
 
 export type HourBlock = {
@@ -138,6 +139,7 @@ export const siteContent = {
       years: 10,
       specialties: ["Skin Fades", "Designs", "Lineups"],
       bio: "Known for sharp lineups. If you want details, he's your guy.",
+      booksyUrl: "https://booksy.com/en-us/476805_barber-julio-the-chop-shop_barber-shop_134713_watsonville",
     },
     {
       name: "Beto",
@@ -155,6 +157,7 @@ export const siteContent = {
       specialties: ["Fades", "Kids' Cuts", "Razor Work"],
       bio: "Great with kids and first-timers. Patient and precise.",
       photo: "/danny-img.png",
+      booksyUrl: "https://booksy.com/en-us/61792_danny-the-barber-chop-shop_barber-shop_134713_watsonville",
     },
     {
       name: "Francisco",
@@ -237,6 +240,7 @@ export const siteContent = {
       specialties: ["Fades", "Tapers", "Lineups"],
       bio: "Hungry to be the best. Improving every day.",
       photo: "/zeke-img.png",
+      booksyUrl: "https://booksy.com/en-us/309148_zekedabarber-the-chop-shop_barber-shop_134713_watsonville",
     },
   ] satisfies BarberProfile[],
 };

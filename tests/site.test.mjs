@@ -32,7 +32,8 @@ test("Homepage title includes business name and omits hero opacity reveal", () =
 
 test("ReviewMarquee provides Pause toggle and hides duplicate track from screen readers", () => {
   const marquee = fs.readFileSync(path.join(root, "src/components/review-marquee.tsx"), "utf8");
-  assert.match(marquee, /aria-pressed=/);
+  assert.match(marquee, /aria-controls="review-marquee"/);
+  assert.match(marquee, /"Resume reviews" : "Pause reviews"/);
   assert.match(marquee, /aria-hidden="true"/);
 });
 
@@ -45,4 +46,26 @@ test("next.config enables AVIF and WebP image optimization", () => {
   const cfg = fs.readFileSync(path.join(root, "next.config.ts"), "utf8");
   assert.match(cfg, /image\/avif/);
   assert.match(cfg, /image\/webp/);
+});
+
+test("the mobile header remains available below the wider desktop navigation breakpoint", () => {
+  const css = fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8");
+  assert.match(css, /\.mobile-toggle\s*\{\s*display:\s*flex/);
+  assert.match(css, /@media \(min-width: 64rem\)\s*\{\s*\.desktop-only\s*\{\s*display:\s*inline-flex;\s*\}\s*\.mobile-toggle\s*\{\s*display:\s*none/);
+});
+
+test("gallery updates the announced slide from the track's scroll position", () => {
+  const gallery = fs.readFileSync(path.join(root, "src/components/gallery-slider.tsx"), "utf8");
+  assert.match(gallery, /onScroll=\{handleScroll\}/);
+  assert.match(gallery, /track\.scrollLeft/);
+  assert.match(gallery, /Photo \{activeIndex \+ 1\} of/);
+});
+
+test("Julio, Danny, and Zeke have individual Booksy profile links on their cards", () => {
+  const site = fs.readFileSync(path.join(root, "src/content/site.ts"), "utf8");
+  const barbers = fs.readFileSync(path.join(root, "src/app/barbers/page.tsx"), "utf8");
+  assert.match(site, /name: "Julio",[^{}]*booksyUrl: "https:\/\/booksy\.com\/en-us\/476805_/);
+  assert.match(site, /name: "Danny",[^{}]*booksyUrl: "https:\/\/booksy\.com\/en-us\/61792_/);
+  assert.match(site, /name: "Zeke",[^{}]*booksyUrl: "https:\/\/booksy\.com\/en-us\/309148_/);
+  assert.match(barbers, /href=\{barber\.booksyUrl\}/);
 });
