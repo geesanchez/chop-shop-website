@@ -20,16 +20,12 @@ export function MobileNav() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  const close = useCallback(() => {
-    setOpen(false);
-    requestAnimationFrame(() => {
-      toggleRef.current?.focus();
-    });
-  }, []);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (!open) return;
 
+    const toggle = toggleRef.current;
     const shell = document.querySelector<HTMLElement>(".site-shell");
     const skipLink = document.querySelector<HTMLElement>(".skip-link");
     if (shell) shell.setAttribute("inert", "");
@@ -68,14 +64,32 @@ export function MobileNav() {
       }
     }
 
+    function onResize() {
+      if (toggle?.getClientRects().length === 0) close();
+    }
+
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     document.body.style.overflow = "hidden";
+    onResize();
+
     return () => {
       cancelAnimationFrame(rafId);
       if (shell) shell.removeAttribute("inert");
       if (skipLink) skipLink.removeAttribute("inert");
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
       document.body.style.overflow = "";
+
+      requestAnimationFrame(() => {
+        if (!toggle?.isConnected) return;
+        if (toggle.getClientRects().length) {
+          toggle.focus();
+        } else {
+          const currentLink = document.querySelector<HTMLElement>('.site-nav a[aria-current="page"]');
+          (currentLink ?? document.querySelector<HTMLElement>(".site-nav a"))?.focus();
+        }
+      });
     };
   }, [open, close]);
 
