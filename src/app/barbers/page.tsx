@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { siteContent } from "@/content/site";
 
@@ -33,21 +34,37 @@ export default function BarbersPage() {
       <PageHero
         eyebrow="The Crew"
         title="Meet the Barbers."
-        intro="Fourteen barbers, each with their own style. Same standard across the board."
+        intro="Fourteen barbers, each with their own style. Book select barbers on Booksy or join the walk-in queue for the next open chair."
       />
+
+      <section className="panel panel--note">
+        <p>
+          <strong>Booking tip:</strong> Barbers marked with a Booksy profile
+          accept advance appointments on Booksy (some go by their shop handle).
+          Don&apos;t see your barber on Booksy?{" "}
+          <Link className="card-inline-link" href="/queue">
+            Join the walk-in queue
+          </Link>{" "}
+          or call{" "}
+          <a className="card-inline-link" href={siteContent.links.phoneHref}>
+            {siteContent.location.phoneLabel}
+          </a>
+          .
+        </p>
+      </section>
 
       <section className="panel reveal">
         <div className="grid grid--barbers">
           {siteContent.barbers.map((barber, i) => (
             <article
               key={barber.name}
-              className={`card card--barber-bio reveal reveal-delay-${i + 1}`}
+              className={`card card--barber-bio reveal reveal-delay-${Math.min(i + 1, 6)}`}
             >
               {barber.photo ? (
                 <div className="barber-photo">
                   <Image
                     src={barber.photo}
-                    alt={barber.name}
+                    alt={`${barber.name}, barber at The Chop Shop in Watsonville`}
                     width={280}
                     height={280}
                     style={{ objectFit: "cover" }}
@@ -62,6 +79,24 @@ export default function BarbersPage() {
               <div className="barber-info">
                 <h2>{barber.name}</h2>
                 <p className="barber-title">{barber.title}</p>
+
+                {barber.booksyUrl ? (
+                  <a
+                    className="barber-booksy-badge barber-booksy-link"
+                    href={barber.booksyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book {barber.name} on Booksy
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : barber.booksyName ? (
+                  <p className="barber-booksy-badge">
+                    Booksy: {barber.booksyName}
+                  </p>
+                ) : (
+                  <p className="barber-walkin-note">Walk-ins &amp; shop bookings</p>
+                )}
 
                 <div className="barber-specialties">
                   {barber.specialties.map((s) => (
